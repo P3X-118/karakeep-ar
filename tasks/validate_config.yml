@@ -17,9 +17,16 @@
     - karakeep_hostname
     - karakeep_path_prefix
     - karakeep_container_network
-    - karakeep_database_hostname
-    - karakeep_database_password
     - karakeep_environment_variables_nextauth_secret
+
+- name: Fail if SMTP settings are missing (and SMTP is enabled by setting host)
+  ansible.builtin.fail:
+    msg: >-
+      You need to define a required configuration setting (`{{ item }}`) to correctly set up email via SMTP.
+  when: "karakeep_mailer_enabled | bool and lookup('vars', item, default='') | string | length == 0"
+  with_items:
+    - karakeep_environment_variables_smtp_host
+    - karakeep_environment_variables_smtp_from
 
 - name: Run if Traefik is enabled
   when: karakeep_container_labels_traefik_enabled | bool

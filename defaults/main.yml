@@ -182,39 +182,46 @@ karakeep_systemd_wanted_services_list_default: []
 karakeep_systemd_wanted_services_list_auto: []
 karakeep_systemd_wanted_services_list_custom: []
 
-# Specify database configuration
-karakeep_database_hostname: ""
-karakeep_database_port: 5432
-karakeep_database_username: karakeep
-karakeep_database_password: ""
-karakeep_database_name: karakeep
-karakeep_environment_variables_database_url: postgresql://{{ karakeep_database_username }}:{{ karakeep_database_password }}@{{ karakeep_database_hostname }}:{{ karakeep_database_port }}/{{ karakeep_database_name }}
-
 # Specify a random string used for session management
 # generated with `pwgen -s 64 1` or in another way.
 karakeep_environment_variables_nextauth_secret: ""
 
-karakeep_environment_variables_nextauth_url: http://localhost:3000/api/v1/auth
+karakeep_environment_variables_nextauth_url: http://localhost:3000
 
-# Specify a Meilisearch hostname to enable advanced search options
-karakeep_environment_variables_meili_host: ""
+# Specify a Meilisearch hostname to enable the search function
+karakeep_environment_variables_meili_addr: ""
 
 # Specify a Meilisearch API key to enable advanced search options
 # Note that the default Admin API Key is sufficient for using Meilisearch on a Karakeep instance
 karakeep_environment_variables_meili_key: ""
 
 # Control if user registration will be disabled
-karakeep_environment_variables_next_public_disable_registration: true
+karakeep_environment_variables_disable_signups: true
 
-# Set to `true` to enable email functions such as password recovery and email address verification
-karakeep_environment_variables_next_public_email_provider: false
+# Control if SMTP mailer is enabled
+karakeep_mailer_enabled: false
 
-# Specify the email address from which will send the verification emails
-karakeep_environment_variables_email_from: ""
+# Control if email verification is required on signing up
+karakeep_environment_variables_email_verification_required: false
 
-# Specify the url-encoded string with your credentials and the smtp server
-# Example: smtp://user:password@host:port
-karakeep_environment_variables_email_server: ""
+# Specify SMTP server hostname
+karakeep_environment_variables_smtp_host: ""
+
+# Specify SMTP server port
+karakeep_environment_variables_smtp_port: 587
+
+# Control if SSL/TLS encryption is enabled
+# Set to `true` for port 465, `false` for port 587 with STARTTLS
+karakeep_environment_variables_smtp_secure: false
+
+# Specify SMTP server username
+karakeep_environment_variables_smtp_user: ""
+
+# Specify SMTP server password
+karakeep_environment_variables_smtp_password: ""
+
+# Specify the email address that emails will be sent from
+karakeep_environment_variables_smtp_from: ""
 
 # Additional environment variables.
 karakeep_environment_variables_additional_variables: ""

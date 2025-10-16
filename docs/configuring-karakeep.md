@@ -26,12 +26,6 @@ Karakeep is a self-hosted, open-source collaborative bookmark manager to collect
 
 See the project's [documentation](https://docs.karakeep.app) to learn what Karakeep does and why it might be useful to you.
 
-## Prerequisites
-
-To run a Karakeep instance it is necessary to prepare a [Postgres](https://www.postgresql.org/) database server.
-
-If you are looking for an Ansible role for Postgres, you can check out [ansible-role-postgres](https://github.com/mother-of-all-self-hosting/ansible-role-postgres) maintained by the [Mother-of-All-Self-Hosting (MASH)](https://github.com/mother-of-all-self-hosting) team.
-
 ## Adjusting the playbook configuration
 
 To enable Karakeep with this role, add the following configuration to your `vars.yml` file.
@@ -66,20 +60,6 @@ After adjusting the hostname, make sure to adjust your DNS records to point the 
 
 **Note**: hosting Karakeep under a subpath (by configuring the `karakeep_path_prefix` variable) does not seem to be possible due to Karakeep's technical limitations.
 
-### Set variables for connecting to a Postgres database server
-
-To have the asciinema server connect to your Postgres server, add the following configuration to your `vars.yml` file.
-
-```yaml
-karakeep_database_hostname: YOUR_POSTGRES_SERVER_HOSTNAME_HERE
-karakeep_database_port: 5432
-karakeep_database_username: YOUR_POSTGRES_SERVER_USERNAME_HERE
-karakeep_database_password: YOUR_POSTGRES_SERVER_PASSWORD_HERE
-karakeep_database_name: YOUR_POSTGRES_SERVER_DATABASE_NAME_HERE
-```
-
-Make sure to replace values for variables with yours.
-
 ### Set a random string
 
 You also need to set a random string used for session management. To do so, add the following configuration to your `vars.yml` file. The value can be generated with `pwgen -s 64 1` or in another way.
@@ -93,41 +73,58 @@ karakeep_environment_variables_nextauth_secret: YOUR_SECRET_KEY_HERE
 By default this role is configured to disable signing up for an account on the service. To enable it, add the following configuration to your `vars.yml` file:
 
 ```yaml
-karakeep_environment_variables_next_public_disable_registration: false
+karakeep_environment_variables_disable_signups: false
 ```
 
 ### Connecting to a Meilisearch instance (optional)
 
-To enable the [advanced search options](https://docs.karakeep.app/Usage/advanced-search), you can optionally have the Karakeep instance connect to a Meilisearch instance by adding the following configuration to your `vars.yml` file:
+To enable the search function, you can optionally have the Karakeep instance connect to a Meilisearch instance by adding the following configuration to your `vars.yml` file:
 
 ```yaml
-karakeep_environment_variables_meili_host: YOUR_MEILISEARCH_HOSTNAME_HERE
+karakeep_environment_variables_meili_addr: YOUR_MEILISEARCH_HOSTNAME_HERE
 karakeep_environment_variables_meili_key: YOUR_MEILISEARCH_KEY_HERE
 ```
 
 >[!NOTE]
-> The default Admin API Key is sufficient for using Meilisearch on a Karakeep instance. It is [not recommended](https://www.meilisearch.com/docs/learn/security/basic_security) to use the master key for operations anything but managing other API keys.
+>
+> - The default Admin API Key is sufficient for using Meilisearch on a Karakeep instance. It is [not recommended](https://www.meilisearch.com/docs/learn/security/basic_security) to use the master key for operations anything but managing other API keys.
+> - Without a Meilisearch instance, the search function is completely disabled.
 
 If you are looking for an Ansible role for Meilisearch, you can check out [ansible-role-meilisearch](https://github.com/mother-of-all-self-hosting/ansible-role-meilisearch) maintained by the [Mother-of-All-Self-Hosting (MASH)](https://github.com/mother-of-all-self-hosting) team.
 
 ### Configuring a SMTP mailer (optional)
 
-You can configure a SMTP mailer to enable email functions such as password recovery and email address verification.
+You can configure a SMTP mailer to enable email functions such as email address verification.
 
-To configure it, add the following configuration to your `vars.yml` file as below (adapt to your needs):
+>[!NOTE]
+> Enforcing email address verification requires `karakeep_environment_variables_email_verification_required` to be set to `true`. See [this section](https://docs.karakeep.app/configuration/#authentication--signup) on the documentation about authentication for details about it and other related settings.
+
+To configure the mailer, add the following configuration to your `vars.yml` file as below (adapt to your needs):
 
 ```yaml
-karakeep_environment_variables_next_public_email_provider: true
+karakeep_mailer_enabled: true
 
-# Specify the email address from which will send the verification emails
-karakeep_environment_variables_email_from: ""
+# Specify SMTP server hostname
+karakeep_environment_variables_smtp_host: ""
 
-# Specify the url-encoded string with your credentials and the SMTP server
-# Example: smtp://user:password@host:port
-karakeep_environment_variables_email_server: ""
+# Specify SMTP server port
+karakeep_environment_variables_smtp_port: 587
+
+# Control if SSL/TLS encryption is enabled
+# Set to `true` for port 465, `false` for port 587 with STARTTLS
+karakeep_environment_variables_smtp_secure: false
+
+# Specify SMTP server username
+karakeep_environment_variables_smtp_user: ""
+
+# Specify SMTP server password
+karakeep_environment_variables_smtp_password: ""
+
+# Specify the email address that emails will be sent from
+karakeep_environment_variables_smtp_from: ""
 ```
 
-See [this section](https://docs.karakeep.app/self-hosting/environment-variables#smtp-settings) on the official documentation for details.
+See [this section](https://docs.karakeep.app/configuration/#smtp-configuration) on the official documentation for details.
 
 ⚠️ **Note**: without setting an authentication method such as DKIM, SPF, and DMARC for your hostname, emails are most likely to be quarantined as spam at recipient's mail servers. If you have set up a mail server with the [MASH project's exim-relay Ansible role](https://github.com/mother-of-all-self-hosting/ansible-role-exim-relay), you can enable DKIM signing with it. Refer [its documentation](https://github.com/mother-of-all-self-hosting/ansible-role-exim-relay/blob/main/docs/configuring-exim-relay.md#enable-dkim-support-optional) for details.
 
@@ -160,7 +157,7 @@ After running the command for installation, Karakeep becomes available at the sp
 
 To get started, open the URL with a web browser, and register the account. **Note that the first registered user becomes an administrator automatically.**
 
-Since account registration is disabled by default, you need to enable it first by setting `karakeep_environment_variables_next_public_disable_registration` to `false` temporarily in order to create your own account.
+Since account registration is disabled by default, you need to enable it first by setting `karakeep_environment_variables_disable_signups` to `false` temporarily in order to create your own account.
 
 ## Troubleshooting
 
