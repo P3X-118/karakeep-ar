@@ -139,7 +139,7 @@ Take a look at:
 
 - [`defaults/main.yml`](../defaults/main.yml) for some variables that you can customize via your `vars.yml` file. You can override settings (even those that don't have dedicated playbook variables) using the `karakeep_environment_variables_additional_variables` variable
 
-See its [environment variables](https://raw.githubusercontent.com/karakeep/karakeep/refs/heads/main/.env.sample) for a complete list of Karakeep's config options that you could put in `karakeep_environment_variables_additional_variables`.
+See [this page](https://docs.karakeep.app/configuration/) for a complete list of Karakeep's config options that you could put in `karakeep_environment_variables_additional_variables`.
 
 >[!NOTE]
 > Not all environment variables are documented on [this page](https://docs.karakeep.app/self-hosting/environment-variables).
