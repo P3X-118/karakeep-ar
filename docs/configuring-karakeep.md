@@ -151,9 +151,6 @@ Take a look at:
 
 See [this page](https://docs.karakeep.app/configuration/) for a complete list of Karakeep's config options that you could put in `karakeep_environment_variables_additional_variables`.
 
->[!NOTE]
-> Not all environment variables are documented on [this page](https://docs.karakeep.app/self-hosting/environment-variables).
-
 ## Installing
 
 After configuring the playbook, run the installation command of your playbook as below:
