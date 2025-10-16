@@ -2,9 +2,9 @@
 galaxy_info:
   author: Suguru Hirahara
   company: progressiv
-  role_name: linkwarden
+  role_name: karakeep
   namespace: progressiv
-  description: Linkwarden
+  description: Karakeep
   platforms:
     - name: Debian
       versions:

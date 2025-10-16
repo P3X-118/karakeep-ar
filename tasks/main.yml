@@ -4,24 +4,24 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 ---
-- name: Perform Linkwarden installation tasks
-  when: linkwarden_enabled | bool
+- name: Perform Karakeep installation tasks
+  when: karakeep_enabled | bool
   tags:
     - setup-all
-    - setup-linkwarden
+    - setup-karakeep
     - install-all
-    - install-linkwarden
+    - install-karakeep
   block:
-    - name: Validate Linkwarden configuration
+    - name: Validate Karakeep configuration
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/validate_config.yml"
-    - name: Install Linkwarden
+    - name: Install Karakeep
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/install.yml"
 
-- name: Perform Linkwarden uninstallation tasks
-  when: not linkwarden_enabled | bool
+- name: Perform Karakeep uninstallation tasks
+  when: not karakeep_enabled | bool
   tags:
     - setup-all
-    - setup-linkwarden
+    - setup-karakeep
   block:
-    - name: Uninstall Linkwarden
+    - name: Uninstall Karakeep
       ansible.builtin.include_tasks: "{{ role_path }}/tasks/uninstall.yml"
