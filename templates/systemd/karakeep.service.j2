@@ -25,7 +25,7 @@ ExecStartPre=-{{ devture_systemd_docker_base_host_command_sh }} -c '{{ devture_s
 
 {#
   Currently root access without read-only option is necessary for Karakeep to work properly.
-  See: https://github.com/karakeep/karakeep/issues/799
+  See: https://github.com/karakeep-app/karakeep/issues/865
 #}
 ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       --rm \
