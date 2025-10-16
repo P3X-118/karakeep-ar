@@ -38,7 +38,7 @@ ExecStartPre={{ devture_systemd_docker_base_host_command_docker }} create \
       {% endif %}
       --env-file={{ karakeep_base_path }}/env \
       --label-file={{ karakeep_base_path }}/labels \
-      --mount type=bind,src={{ karakeep_data_path }},dst=/data/data \
+      --mount type=bind,src={{ karakeep_data_path }},dst=/data \
       {% for volume in karakeep_container_additional_volumes %}
       --mount type={{ volume.type | default('bind' if '/' in volume.src else 'volume') }},src={{ volume.src }},dst={{ volume.dst }}{{ (',' + volume.options) if volume.options else '' }} \
       {% endfor %}
