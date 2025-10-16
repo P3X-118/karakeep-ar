@@ -16,8 +16,8 @@ karakeep_identifier: karakeep
 karakeep_base_path: "/{{ karakeep_identifier }}"
 karakeep_data_path: "{{ karakeep_base_path }}/data"
 
-# renovate: datasource=docker depName=ghcr.io/karakeep/karakeep
-karakeep_version: v2.13.1
+# renovate: datasource=docker depName=ghcr.io/karakeep-app/karakeep
+karakeep_version: 0.27.1
 
 karakeep_uid: ""
 karakeep_gid: ""
@@ -34,7 +34,7 @@ karakeep_hostname: ""
 # technical limitations.
 karakeep_path_prefix: /
 
-karakeep_container_image: "{{ karakeep_container_image_registry_prefix }}karakeep/karakeep:{{ karakeep_container_image_tag }}"
+karakeep_container_image: "{{ karakeep_container_image_registry_prefix }}karakeep-app/karakeep:{{ karakeep_container_image_tag }}"
 karakeep_container_image_tag: "{{ karakeep_version }}"
 karakeep_container_image_registry_prefix: "{{ karakeep_container_image_registry_prefix_upstream }}"
 karakeep_container_image_registry_prefix_upstream: "{{ karakeep_container_image_registry_prefix_upstream_default }}"
@@ -42,9 +42,9 @@ karakeep_container_image_registry_prefix_upstream_default: ghcr.io/
 karakeep_container_image_force_pull: "{{ karakeep_container_image.endswith(':latest') }}"
 
 karakeep_container_image_self_build: false
-karakeep_container_image_self_build_name: "karakeep/karakeep:{{ karakeep_container_image_self_build_repo_version }}"
-karakeep_container_image_self_build_repo: "https://github.com/karakeep/karakeep.git"
-karakeep_container_image_self_build_repo_version: "{{ karakeep_version if karakeep_version != 'latest' else 'main' }}"
+karakeep_container_image_self_build_name: "karakeep-app/karakeep:{{ karakeep_container_image_self_build_repo_version }}"
+karakeep_container_image_self_build_repo: "https://github.com/karakeep-app/karakeep.git"
+karakeep_container_image_self_build_repo_version: "{{ 'v' + karakeep_version if karakeep_version != 'latest' else 'main' }}"
 karakeep_container_image_self_build_src_files_path: "{{ karakeep_base_path }}/docker-src"
 karakeep_container_image_self_build_repo_dockerfile_dir: "{{ karakeep_container_image_self_build_src_files_path }}/docker"
 karakeep_container_image_self_build_repo_dockerfile: "Dockerfile"
