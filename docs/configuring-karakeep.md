@@ -22,7 +22,7 @@ SPDX-License-Identifier: AGPL-3.0-or-later
 
 This is an [Ansible](https://www.ansible.com/) role which installs [Karakeep](https://karakeep.app/) to run as a [Docker](https://www.docker.com/) container wrapped in a systemd service.
 
-Karakeep is a self-hosted, open-source collaborative bookmark manager to collect, organize and archive webpages.
+Karakeep is a self-hosted, open-source bookmark manager to collect, organize and archive webpages, enabling LLM providers to add tags to them automatically.
 
 See the project's [documentation](https://docs.karakeep.app) to learn what Karakeep does and why it might be useful to you.
 
@@ -150,6 +150,9 @@ Take a look at:
 - [`defaults/main.yml`](../defaults/main.yml) for some variables that you can customize via your `vars.yml` file. You can override settings (even those that don't have dedicated playbook variables) using the `karakeep_environment_variables_additional_variables` variable
 
 See [this page](https://docs.karakeep.app/configuration/) for a complete list of Karakeep's config options that you could put in `karakeep_environment_variables_additional_variables`.
+
+>[!NOTE]
+> Enabling automatic tagging with LLM providers requires environment variables to be specified manually. See [this section](https://docs.karakeep.app/configuration/#inference-configs-for-automatic-tagging) on the documentation for details.
 
 ## Installing
 
