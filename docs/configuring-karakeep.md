@@ -92,6 +92,19 @@ karakeep_environment_variables_meili_key: YOUR_MEILISEARCH_KEY_HERE
 
 If you are looking for an Ansible role for Meilisearch, you can check out [ansible-role-meilisearch](https://github.com/mother-of-all-self-hosting/ansible-role-meilisearch) maintained by the [Mother-of-All-Self-Hosting (MASH)](https://github.com/mother-of-all-self-hosting) team.
 
+### Setting the crawler's HTTP / WebSocket address (optional)
+
+To have Karakeep take bookmarks' screenshots allowing JavaScript execution, it is necessary for the service to connect to an external browser's debugging console. You can enable it by adding the following configuration to your `vars.yml` file:
+
+```yaml
+# Specify the websocket address of browser's debugging console
+karakeep_environment_variables_browser_websocket_url: WEBSOCKET_ADDRESS_HERE
+```
+
+If you wish to use a [Browserless](https://docs.browserless.io/) headless browser, set its WebSocket address here. Alternatively, you can set a HTTP address to `karakeep_environment_variables_browser_websocket_url` if WebSocket is not available.
+
+If you are looking for an Ansible role for Browserless, you can check out [ansible-role-browserless](https://github.com/mother-of-all-self-hosting/ansible-role-browserless) maintained by the [Mother-of-All-Self-Hosting (MASH)](https://github.com/mother-of-all-self-hosting) team.
+
 ### Configuring a SMTP mailer (optional)
 
 You can configure a SMTP mailer to enable email functions such as email address verification.

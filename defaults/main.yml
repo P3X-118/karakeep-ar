@@ -198,6 +198,12 @@ karakeep_environment_variables_meili_key: ""
 # Control if user registration will be disabled
 karakeep_environment_variables_disable_signups: true
 
+# Specify the HTTP address of browser's debugging console
+karakeep_environment_variables_browser_web_url: ""
+
+# Specify the WebSocket address of browser's debugging console
+karakeep_environment_variables_browser_websocket_url: ""
+
 # Control if SMTP mailer is enabled
 karakeep_mailer_enabled: false
 
