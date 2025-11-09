@@ -17,7 +17,7 @@ karakeep_base_path: "/{{ karakeep_identifier }}"
 karakeep_data_path: "{{ karakeep_base_path }}/data"
 
 # renovate: datasource=docker depName=ghcr.io/karakeep-app/karakeep
-karakeep_version: 0.27.1
+karakeep_version: 0.28.0
 
 karakeep_uid: ""
 karakeep_gid: ""
