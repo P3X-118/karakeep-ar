@@ -182,6 +182,9 @@ karakeep_systemd_wanted_services_list_default: []
 karakeep_systemd_wanted_services_list_auto: []
 karakeep_systemd_wanted_services_list_custom: []
 
+# Specify the timezone
+karakeep_environment_variables_tz: UTC
+
 # Specify a random string used for session management
 # generated with `pwgen -s 64 1` or in another way.
 karakeep_environment_variables_nextauth_secret: ""
