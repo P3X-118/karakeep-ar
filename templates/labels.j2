@@ -56,4 +56,6 @@ traefik.http.routers.{{ karakeep_identifier }}.tls.certResolver={{ karakeep_cont
 traefik.http.services.{{ karakeep_identifier }}.loadbalancer.server.port={{ karakeep_container_http_port }}
 {% endif %}
 
-{{ karakeep_container_labels_additional_labels }}
+{% for arg in karakeep_container_labels_additional_labels %}
+{{ arg }}
+{% endfor %}
