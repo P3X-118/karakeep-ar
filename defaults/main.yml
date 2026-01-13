@@ -79,7 +79,7 @@ karakeep_container_additional_volumes_custom: []
 # karakeep_container_labels_traefik_enabled controls whether labels to assist a Traefik reverse-proxy will be attached to the container.
 # See `../templates/labels.j2` for details.
 #
-# To inject your own other container labels, see `karakeep_container_labels_additional_labels`.
+# To inject your own other container labels, see `karakeep_container_labels_additional_labels_custom`.
 karakeep_container_labels_traefik_enabled: true
 karakeep_container_labels_traefik_docker_network: "{{ karakeep_container_network }}"
 karakeep_container_labels_traefik_hostname: "{{ karakeep_hostname }}"
