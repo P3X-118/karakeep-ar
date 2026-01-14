@@ -22,6 +22,7 @@ karakeep_version: 0.30.0
 karakeep_uid: ""
 karakeep_gid: ""
 
+# The scheme used for serving Karakeep.
 karakeep_scheme: https
 
 # The hostname at which Karakeep is served.
